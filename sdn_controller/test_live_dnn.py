@@ -95,5 +95,5 @@ for i, row in df.iterrows():
     print(f"  • Total Packets       : {total_pkts} (Fwd: {fwd_pkts}, Bwd: {bwd_pkts})")
     print(f"  • Raw Prediction      : {result_raw['label']} (Prob: {prob_raw:.4%})")
     print(f"  • Inbound=0 Neutral   : {result_neutral['label']} (Prob: {prob_neutral:.4%})")
-    print(f"  ★ Verification Result : {status}")
-    print(f"  🛡️ Mitigation Action  : {mitigation_action}")
+    print(f"   Verification Result : {status}")
+    print(f"   Mitigation Action  : {mitigation_action}")
