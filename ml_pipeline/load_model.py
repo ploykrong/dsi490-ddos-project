@@ -241,9 +241,9 @@ def predict_from_csv(model: nn.Module, feature_cols: list, csv_path: str,
 # ──────────────────────────────────────────────
 
 def main():
-    base_dir     = os.path.dirname(os.path.abspath(__file__))
-    models_dir   = os.path.join(base_dir, "models")
-    cleaned_dir  = os.path.join(base_dir, "cleaned_dataset")
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    models_dir   = os.path.join(project_root, "models")
+    cleaned_dir  = os.path.join(project_root, "data", "processed")
 
     full_model_path    = os.path.join(models_dir, "dnn_ddos_model.pt")
     best_weights_path  = os.path.join(models_dir, "best_dnn_weights.pt")

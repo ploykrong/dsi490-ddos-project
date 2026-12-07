@@ -9,8 +9,14 @@ Uses the existing trained DNN and scaler.
 
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
+
+_THIS_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _THIS_DIR.parent
+if str(_THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_THIS_DIR))
 
 import numpy as np
 import pandas as pd
@@ -52,13 +58,13 @@ def parse_args():
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("evaluation_real"),
+        default=_PROJECT_ROOT / "evaluations",
     )
 
     parser.add_argument(
         "--label-mapping",
         type=Path,
-        default=Path("cleaned_dataset/label_mapping.json"),
+        default=_PROJECT_ROOT / "data" / "processed" / "label_mapping.json",
     )
 
     return parser.parse_args()

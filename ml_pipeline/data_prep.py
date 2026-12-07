@@ -113,8 +113,8 @@ def parse_args():
         description="Clean, standardize, sample, and scale CICDDoS2019 dataset for SDN + DNN DDoS detection."
     )
     
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    default_output = os.path.join(base_dir, "cleaned_dataset")
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    default_output = os.path.join(project_root, "data", "processed")
 
     parser.add_argument("--input_dir", type=str, default=None, 
                         help="Directory containing raw CSV files.")
@@ -473,25 +473,25 @@ def main():
         )
     else:
         # Default Pipeline: Process Day 1 (Train) -> Fit Scaler -> Process Day 2 (Test) -> Apply Scaler
-        base_dir = os.path.dirname(os.path.abspath(__file__))
+        project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
         candidates_01_12 = [
-            os.path.join(base_dir, "dataset", "CSV-01-12", "01-12"),
-            os.path.join(base_dir, "dataset", "CSV-01-12"),
-            os.path.join(base_dir, "raw_dataset", "CSV-01-12", "01-12"),
-            os.path.join(base_dir, "raw_dataset", "CSV-01-12"),
-            os.path.join(base_dir, "raw_data", "CSV-01-12", "01-12"),
-            os.path.join(base_dir, "raw_data", "CSV-01-12")
+            os.path.join(project_root, "data", "raw", "CSV-01-12", "01-12"),
+            os.path.join(project_root, "data", "raw", "CSV-01-12"),
+            os.path.join(project_root, "dataset", "CSV-01-12", "01-12"),
+            os.path.join(project_root, "dataset", "CSV-01-12"),
+            os.path.join(project_root, "raw_dataset", "CSV-01-12", "01-12"),
+            os.path.join(project_root, "raw_dataset", "CSV-01-12")
         ]
         folder_01_12 = next((p for p in candidates_01_12 if os.path.exists(p)), candidates_01_12[0])
 
         candidates_03_11 = [
-            os.path.join(base_dir, "dataset", "CSV-03-11", "03-11"),
-            os.path.join(base_dir, "dataset", "CSV-03-11"),
-            os.path.join(base_dir, "raw_dataset", "CSV-03-11", "03-11"),
-            os.path.join(base_dir, "raw_dataset", "CSV-03-11"),
-            os.path.join(base_dir, "raw_data", "CSV-03-11", "03-11"),
-            os.path.join(base_dir, "raw_data", "CSV-03-11")
+            os.path.join(project_root, "data", "raw", "CSV-03-11", "03-11"),
+            os.path.join(project_root, "data", "raw", "CSV-03-11"),
+            os.path.join(project_root, "dataset", "CSV-03-11", "03-11"),
+            os.path.join(project_root, "dataset", "CSV-03-11"),
+            os.path.join(project_root, "raw_dataset", "CSV-03-11", "03-11"),
+            os.path.join(project_root, "raw_dataset", "CSV-03-11")
         ]
         folder_03_11 = next((p for p in candidates_03_11 if os.path.exists(p)), candidates_03_11[0])
 

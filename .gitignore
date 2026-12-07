@@ -7,21 +7,27 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Virtual Environments
+.conda/
 venv/
 .venv/
 env/
 ENV/
 
 # Large Datasets & Raw Data
+data/raw/
+data/processed/*.csv
 raw_data/
 raw_dataset/
 *.csv
-!cleaned_dataset/*.csv
-!cleaned_dataset/*.json
+!data/processed/*.json
+!sdn_controller/sample_data/*.csv
 
 # IDE & OS configuration files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-cleaned_dataset/*.csv
+
+# Local agent rules & prompts
+.agents/
+prompt.md

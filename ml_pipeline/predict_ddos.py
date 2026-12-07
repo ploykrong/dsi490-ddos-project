@@ -1,15 +1,22 @@
 
 import json
+import sys
+from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
 import torch
 
+_THIS_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _THIS_DIR.parent
+if str(_THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_THIS_DIR))
+
 from train_dnn import DDoSDeepNeuralNetwork
 
-MODEL_PATH = "models/dnn_ddos_model.pt"
-SCALER_PATH = "cleaned_dataset/scaler.pkl"
-FEATURE_PATH = "cleaned_dataset/feature_columns.json"
+MODEL_PATH = str(_PROJECT_ROOT / "models" / "dnn_ddos_model.pt")
+SCALER_PATH = str(_PROJECT_ROOT / "data" / "processed" / "scaler.pkl")
+FEATURE_PATH = str(_PROJECT_ROOT / "data" / "processed" / "feature_columns.json")
 
 
 def load_inference_components():

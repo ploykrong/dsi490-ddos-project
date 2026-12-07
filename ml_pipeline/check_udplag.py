@@ -1,13 +1,19 @@
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+_THIS_DIR = Path(__file__).resolve().parent
+_PROJECT_ROOT = _THIS_DIR.parent
+if str(_THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_THIS_DIR))
+
 from data_prep import normalize_labels
 from predict_ddos import load_inference_components
 
 # เปลี่ยน Path ให้ตรงกับ Dataset ของคุณ
-DATASET_DIR = Path("dataset/03-11")
+DATASET_DIR = _PROJECT_ROOT / "data" / "raw" / "CSV-03-11" / "03-11"
 CHUNKSIZE = 20000
 
 _, _, feature_columns = load_inference_components()

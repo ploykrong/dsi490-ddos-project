@@ -60,19 +60,19 @@ class DDoSDeepNeuralNetwork(nn.Module):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Train Deep Neural Network (DNN) for SDN DDoS Detection.")
-    base_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     
     parser.add_argument("--train_data", type=str, 
-                        default=os.path.join(base_dir, "cleaned_dataset", "cleaned_ddos_01_12.csv"),
+                        default=os.path.join(project_root, "data", "processed", "cleaned_ddos_01_12.csv"),
                         help="Path to Day 1 (01-12) cleaned training CSV.")
     parser.add_argument("--test_data", type=str, 
-                        default=os.path.join(base_dir, "cleaned_dataset", "cleaned_ddos_03_11.csv"),
+                        default=os.path.join(project_root, "data", "processed", "cleaned_ddos_03_11.csv"),
                         help="Path to Day 2 (03-11) cleaned test CSV.")
     parser.add_argument("--features_path", type=str, 
-                        default=os.path.join(base_dir, "cleaned_dataset", "feature_columns.json"),
+                        default=os.path.join(project_root, "data", "processed", "feature_columns.json"),
                         help="Path to ordered feature columns JSON.")
     parser.add_argument("--output_dir", type=str, 
-                        default=os.path.join(base_dir, "models"),
+                        default=os.path.join(project_root, "models"),
                         help="Directory to save trained model artifacts and plots.")
     parser.add_argument("--epochs", type=int, default=15, 
                         help="Number of training epochs.")
